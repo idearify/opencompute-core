@@ -37,6 +37,7 @@ Win32/
 *.ipdb
 *.iobj
 *.tlog
+*.png
 
 # Python / pytest / packaging
 __pycache__/
