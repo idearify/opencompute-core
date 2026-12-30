@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "occ.ref_cpu",
+  "display_name": "OpenCompute Core Reference CPU Interpreter",
+  "abi_version": 1,
+  "library_path": "@OCC_REF_CPU_LIB@",
+  "priority": 200,
+  "device_count_hint": 1,
+  "payload_formats": [
+    "occ.ir.v1"
+  ],
+  "extensions": [
+    { "name": "occ.ext.ref_cpu", "version": 1, "tier": "EXT" },
+    { "name": "occ.ext.fp8_fp4", "version": 1, "tier": "EXP" },
+    { "name": "occ.ext.collectives", "version": 1, "tier": "EXP" }
+  ],
+  "tables": [
+    { "name": "math.linalg.v1", "version": 1 },
+    { "name": "comm.collective.v1", "version": 1 }
+  ],
+  "metadata": {
+    "conformance_profile": "OCC-Core-1.0",
+    "license": "Apache-2.0"
+  }
+}

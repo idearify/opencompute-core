@@ -1,0 +1,38 @@
+name: Bug / Conformance Report
+description: Report a runtime crash, wrong numerical output, or conformance test failure.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear summary of the bug or conformance failure.
+    validations:
+      required: true
+  - type: input
+    id: os_compiler
+    attributes:
+      label: OS, Architecture & Compiler
+      placeholder: "e.g., Windows 11 x64 / MSVC 19.44, or Ubuntu 24.04 arm64 / GCC 13"
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider ID & Implementation Tag
+      placeholder: "e.g., occ.ref_cpu (occ-ref-cpu/1.0), occ.portable_ir, or x.vendor.gpu"
+    validations:
+      required: true
+  - type: input
+    id: status
+    attributes:
+      label: Returned occ_status_t (if applicable)
+      placeholder: "e.g., OCC_ERROR_INCOMPATIBLE_PAYLOAD (5)"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproducer
+      description: Paste IR, C/Python snippet, or CTest/pytest output.
+      render: shell
+    validations:
+      required: true

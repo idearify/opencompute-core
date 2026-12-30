@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opencompute-core.org/schemas/provider-manifest.schema.json",
+  "title": "OpenCompute Core Provider Manifest",
+  "description": "Declarative manifest enabling zero-vendor-list ICD/plug-in discovery for OpenCompute Core (OCC) runtimes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider_id",
+    "abi_version",
+    "library_path",
+    "payload_formats"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+      "description": "Semantic version of this manifest schema (currently \"1.0.0\")."
+    },
+    "provider_id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Stable, unique, lowercase identifier for this plug-in provider."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Human-readable name displayed in diagnostic logs and tooling."
+    },
+    "abi_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Target OCC_PLUGIN_ABI_VERSION implemented by the binary."
+    },
+    "library_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Absolute or manifest-relative path to the shared library exporting occ_plugin_bind."
+    },
+    "priority": {
+      "type": "integer",
+      "default": 100,
+      "description": "Discovery ordering priority (higher values are ordered earlier in device enumeration)."
+    },
+    "device_count_hint": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1,
+      "description": "Advisory device count hint prior to binding; runtime queries live plugin count when available."
+    },
+    "payload_formats": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "description": "Ordered list of format_tag identifiers accepted by module_load_payload (e.g., \"occ.ir.v1\", \"occ.pir.v1\", \"occ.spirv.v1\")."
+    },
+    "extensions": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "tier"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^(occ\\.(core|ext|exp)|x\\.[a-z0-9-]+)\\.[a-z0-9_.-]+$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tier": {
+            "type": "string",
+            "enum": ["CORE", "EXT", "EXP"]
+          }
+        }
+      },
+      "description": "Optional and experimental extensions supported by this provider."
+    },
+    "tables": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*\\.v[0-9]+$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "description": "Library function tables acquirable via occ_acquire_table."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optional free-form metadata (license, conformance_profile, architecture notes)."
+    }
+  }
+}

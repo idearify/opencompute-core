@@ -1,0 +1,42 @@
+name: Extension RFC Proposal
+description: Propose a new occ.exp.* or occ.ext.* capability or library table.
+labels: ["rfc", "enhancement"]
+body:
+  - type: input
+    id: ext_name
+    attributes:
+      label: Proposed Extension / Table Name
+      placeholder: "e.g., occ.exp.sparse_mma or signal.fft.v1"
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Target Stability Tier
+      options:
+        - "EXP (Experimental RFC)"
+        - "EXT (Optional Conformance Profile)"
+        - "CORE (Mandatory Core ABI — requires 3/4 TSC)"
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Acute Pain Point
+      description: What real workload cannot be expressed cleanly today?
+    validations:
+      required: true
+  - type: textarea
+    id: fallback
+    attributes:
+      label: Fallback & p_next Semantics
+      description: What happens when header.required == 0 on a provider lacking this extension?
+    validations:
+      required: true
+  - type: textarea
+    id: ip_disclosure
+    attributes:
+      label: Essential Patent / IP Disclosure
+      description: Confirm whether you are aware of any essential patent claims covering this proposal (per PATENT-GRANT.md).
+    validations:
+      required: true

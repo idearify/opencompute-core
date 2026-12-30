@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "occ.portable_ir",
+  "display_name": "OpenCompute Core Portable IR Backend",
+  "abi_version": 1,
+  "library_path": "@OCC_PORTABLE_IR_LIB@",
+  "priority": 100,
+  "device_count_hint": 1,
+  "payload_formats": [
+    "occ.pir.v1",
+    "occ.ir.v1",
+    "occ.spirv.v1"
+  ],
+  "extensions": [
+    { "name": "occ.ext.portable_ir", "version": 1, "tier": "EXT" },
+    { "name": "occ.ext.async_dma", "version": 1, "tier": "EXP" }
+  ],
+  "tables": [
+    { "name": "math.linalg.v1", "version": 1 }
+  ],
+  "metadata": {
+    "conformance_profile": "OCC-Core-1.0",
+    "license": "Apache-2.0"
+  }
+}

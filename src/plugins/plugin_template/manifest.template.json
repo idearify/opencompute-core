@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "x.example.accelerator",
+  "display_name": "Example Custom Accelerator Plug-In",
+  "abi_version": 1,
+  "library_path": "./libocc_plugin_template.so",
+  "priority": 500,
+  "device_count_hint": 1,
+  "payload_formats": [
+    "x.example.isa.v1",
+    "occ.pir.v1"
+  ],
+  "extensions": [
+    { "name": "x.example.custom_tensor", "version": 1, "tier": "EXP" }
+  ],
+  "tables": [
+    { "name": "math.linalg.v1", "version": 1 }
+  ],
+  "metadata": {
+    "license": "Apache-2.0",
+    "notes": "Replace library_path with your compiled shared library (.dll/.so/.dylib)."
+  }
+}

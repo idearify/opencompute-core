@@ -1,0 +1,3 @@
+[workspace]
+members = ["occ-sys", "occ"]
+resolver = "2"

@@ -1,0 +1,32 @@
+name: Independent Provider / Variant Submission
+description: Share an external GPU/NPU/FPGA plug-in, compiler pass pack, or OCC variant.
+labels: ["ecosystem", "provider"]
+body:
+  - type: input
+    id: repo_url
+    attributes:
+      label: Repository / Package URL
+      placeholder: "https://github.com/org/occ-plugin-vulkan"
+    validations:
+      required: true
+  - type: input
+    id: provider_id
+    attributes:
+      label: Manifest provider_id & Target Hardware
+      placeholder: "e.g., x.example.vulkan (Vulkan 1.3 GPUs)"
+    validations:
+      required: true
+  - type: input
+    id: formats
+    attributes:
+      label: Supported payload_formats
+      placeholder: "e.g., occ.spirv.v1, occ.pir.v1"
+    validations:
+      required: true
+  - type: textarea
+    id: conformance
+    attributes:
+      label: Conformance Report & CI Badge Summary
+      description: Paste output from tools/conformance_badge.py or link to your CI run.
+    validations:
+      required: true

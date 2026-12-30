@@ -1,0 +1,64 @@
+name: Release Supply Chain (SBOM & Provenance)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  build-and-attest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install conformance dependencies
+        run: python -m pip install --upgrade pip pytest numpy jsonschema
+
+      - name: Reproducible Release Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+
+      - name: Run Conformance Gate
+        run: |
+          ctest --test-dir build --output-on-failure
+          OCC_LIB_PATH="$PWD/build/bin/libocc.so" \
+          OCC_MANIFEST_DIRS="$PWD/build/bin/manifests" \
+          PYTHONPATH="$PWD/bindings/python" \
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+          python -m pytest tests/conformance/test_python_binding.py -v
+
+      - name: Generate SPDX 2.3, CycloneDX 1.5 & SHA256SUMS
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          if [ -z "$VER" ] || [ "$VER" = "main" ]; then VER="1.0.0"; fi
+          python tools/generate_sbom.py --version "$VER" --build-dir build/bin --output-dir dist/supply-chain
+
+      - name: Attest Build Provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            build/bin/libocc.so
+            build/bin/libocc_plugin_*.so
+            dist/supply-chain/*
+
+      - name: Upload Release & Supply-Chain Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: occ-release-linux-x64
+          path: |
+            build/bin/libocc*.so
+            build/bin/manifests/*.json
+            dist/supply-chain/*

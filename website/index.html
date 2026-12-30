@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenCompute Core (OCC) — Vendor-Neutral Accelerated Computing Platform</title>
+  <meta name="description" content="OpenCompute Core (OCC) is an open, vendor-neutral parallel computing ABI, manifest-driven plug-in runtime, and composable IR pipeline inspired by modern GPU developer platforms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Developer Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="OpenCompute Core Home">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" stroke="#76e000" stroke-width="1.8" fill="#0d140f"/>
+          <rect x="7" y="7" width="8" height="8" rx="1.5" fill="#76e000"/>
+          <rect x="17" y="7" width="8" height="8" rx="1.5" fill="#00e599" fill-opacity="0.75"/>
+          <rect x="7" y="17" width="8" height="8" rx="1.5" fill="#38bdf8" fill-opacity="0.8"/>
+          <rect x="17" y="17" width="8" height="8" rx="1.5" stroke="#76e000" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-text">OpenCompute <strong>Core</strong></span>
+        <span class="brand-badge">v1.0</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#docs">Docs &amp; RFCs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../docs/spec/02-abi-and-handles.md" class="btn btn-ghost btn-sm">Read Spec</a>
+        <a href="#toolkit" class="btn btn-primary btn-sm">Get OCC SDK</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Vendor-Neutral &bull; Royalty-Free &bull; Manifest-Driven Plug-In ABI
+        </div>
+        <h1>The Open Platform for<br /><span class="gradient-text">Accelerated Computing</span></h1>
+        <p class="hero-lead">
+          Write kernels and graphs once behind a frozen C ABI, chained <code>p_next</code> extensions,
+          tagged multi-payload envelopes, and zero-vendor-list ICD discovery. Run anywhere—from
+          reference CPUs and portable SPIR-V/IR backends to custom silicon NPUs and GPUs.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#toolkit" class="btn btn-primary btn-lg">
+            Download &amp; Build OCC SDK
+            <span class="arrow">&rarr;</span>
+          </a>
+          <a href="#simulator" class="btn btn-outline btn-lg">Launch Dispatch Simulator</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-val">0</span>
+            <span class="stat-lbl">Hardcoded vendor lists</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">4</span>
+            <span class="stat-lbl">Language bindings + DLPack</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">1</span>
+            <span class="stat-lbl">Exported plug-in symbol (<code>occ_plugin_bind</code>)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">Apache-2.0</span>
+            <span class="stat-lbl">Reciprocal open patent grant</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUDA-Zone-style Quick Links Strip -->
+      <div class="quick-links-bar">
+        <div class="container quick-links-grid">
+          <a href="../include/occ/occ.h" class="qlink">
+            <span class="qlink-tag">C ABI</span>
+            <span class="qlink-title">Core Header Reference &rarr;</span>
+          </a>
+          <a href="../schemas/provider-manifest.schema.json" class="qlink">
+            <span class="qlink-tag">SCHEMA</span>
+            <span class="qlink-title">Provider Manifest JSON &rarr;</span>
+          </a>
+          <a href="../docs/guides/conformance-suite.md" class="qlink">
+            <span class="qlink-tag">VERIFY</span>
+            <span class="qlink-title">Conformance Suite &rarr;</span>
+          </a>
+          <a href="../src/plugins/plugin_template/README.md" class="qlink">
+            <span class="qlink-tag">HARDWARE</span>
+            <span class="qlink-title">Plug-In Bring-Up Kit &rarr;</span>
+          </a>
+          <a href="../docs/rfcs/0001-fp8-fp4-scaling.md" class="qlink">
+            <span class="qlink-tag">RFCs</span>
+            <span class="qlink-title">FP8/FP4, DMA &amp; Collectives &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive SDK / Toolkit Quickstart Matrix -->
+    <section class="section" id="toolkit">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">OCC TOOLKIT HUB</span>
+          <h2>Start Building in Seconds</h2>
+          <p>Select your language binding, host platform, and execution backend to generate build instructions and a complete runnable kernel example.</p>
+        </div>
+
+        <div class="matrix-shell">
+          <div class="matrix-controls">
+            <div class="control-group">
+              <span class="control-label">Language Binding</span>
+              <div class="pill-row" data-group="lang">
+                <button class="pill active" data-value="c">C17</button>
+                <button class="pill" data-value="cpp">C++20</button>
+                <button class="pill" data-value="python">Python + DLPack</button>
+                <button class="pill" data-value="rust">Rust</button>
+                <button class="pill" data-value="go">Go</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Operating System</span>
+              <div class="pill-row" data-group="os">
+                <button class="pill active" data-value="windows">Windows (MSVC)</button>
+                <button class="pill" data-value="linux">Linux</button>
+                <button class="pill" data-value="macos">macOS</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Target Plug-In</span>
+              <div class="pill-row" data-group="backend">
+                <button class="pill active" data-value="ref_cpu">ref_cpu</button>
+                <button class="pill" data-value="portable_ir">portable_ir</button>
+                <button class="pill" data-value="custom">Custom ICD</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-panels">
+            <div class="code-card">
+              <div class="code-header">
+                <span class="code-title" id="cmdTitle">Build &amp; Run Command</span>
+                <button class="copy-btn" data-copy-target="cmdCode">Copy</button>
+              </div>
+              <pre><code id="cmdCode"></code></pre>
+            </div>
+
+            <div class="code-card code-card-tall">
+              <div class="code-header">
+                <span class="code-title" id="srcTitle">vec_add.c</span>
+                <button class="copy-btn" data-copy-target="srcCode">Copy</button>
+              </div>
+              <pre><code id="srcCode"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 5-Layer Architecture Explorer -->
+    <section class="section section-alt" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">LAYERED ARCHITECTURE</span>
+          <h2>One Frozen Core ABI. Infinite Hardware Backends.</h2>
+          <p>Click any layer in the OCC stack to inspect its normative headers, structs, extension boundaries, and guarantees.</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-stack" role="tablist" aria-label="OCC Architecture Layers">
+            <button class="arch-layer active" data-layer="bindings" role="tab" aria-selected="true">
+              <span class="layer-num">05</span>
+              <div>
+                <strong>Language Bindings &amp; DLPack</strong>
+                <span>C++20 RAII &bull; Python + DLPack &bull; Rust &bull; Go</span>
+              </div>
+            </button>
+            <button class="arch-layer" data-layer="abi" role="tab" aria-selected="false">
+              <span class="layer-num">04</span>
+              <div>
+                <strong>Core C ABI &amp; <code>p_next</code> Extensions</strong>
+                <span>Frozen <code>occ.h</code> v1.0 &bull; Required vs. Advisory chaining</span>
+              </div>
+            </button>
+            <button class="arch-layer" data-layer="runtime" role="tab" aria-selected="false">
+              <span class="layer-num">03</span>
+              <div>
+                <strong>Runtime Services &amp; Fallback Router</strong>
+                <span>Streams &bull; Events &bull; Pools &bull; Graphs &bull; Bundle Selection</span>
+              </div>
+            </button>
+            <button class="arch-layer" data-layer="compiler" role="tab" aria-selected="false">
+              <span class="layer-num">02</span>
+              <div>
+                <strong>Compiler &amp; Composable IR Passes</strong>
+                <span><code>occ.ir.v1</code> &bull; FMA Fusion &bull; <code>occ.pir.v1</code> &bull; MLIR Emission</span>
+              </div>
+            </button>
+            <button class="arch-layer" data-layer="plugins" role="tab" aria-selected="false">
+              <span class="layer-num">01</span>
+              <div>
+                <strong>Manifest-Driven Plug-In ICDs</strong>
+                <span>Zero vendor list &bull; <code>occ_plugin_bind</code> &bull; <code>acquire_table</code></span>
+              </div>
+            </button>
+          </div>
+
+          <div class="arch-detail" id="archDetail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OCC-X Ecosystem & Capabilities Grid -->
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">OCC-X ECOSYSTEM &amp; CAPABILITIES</span>
+          <h2>Everything You Expect from a Modern Compute Platform</h2>
+          <p>Modular primitives designed to compose with MLIR, StableHLO, SPIR-V, LLVM, and DLPack—without proprietary gatekeeping.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">&#9635;</div>
+            <h3>Manifest ICD Discovery</h3>
+            <p>Drop a validated JSON manifest into <code>OCC_MANIFEST_DIRS</code> and the loader binds your shared library dynamically via <code>occ_plugin_bind</code>—no loader recompile required.</p>
+            <span class="feature-meta">schemas/provider-manifest.schema.json</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">&#10697;</div>
+            <h3>Multi-Payload Envelopes</h3>
+            <p>Bundle native ISA binaries alongside <code>occ.pir.v1</code>, <code>occ.spirv.v1</code>, and <code>occ.ir.v1</code>. Providers pick the fastest matching format or fall back deterministically.</p>
+            <span class="feature-meta">occ_module_load_bundle()</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">&#9638;</div>
+            <h3>Library Function Tables</h3>
+            <p>Acquire versioned domain libraries like <code>math.linalg.v1</code> (GEMM, AXPY, DOT) and <code>comm.collective.v1</code> (AllReduce) without bloating the core C ABI.</p>
+            <span class="feature-meta">occ_acquire_table()</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">&#9881;</div>
+            <h3>Composable IR Pass Pipeline</h3>
+            <p>Chain built-in passes (<code>ir.validate</code>, <code>ir.fuse_fma</code>, <code>ir.lower_pir</code>, <code>ir.emit_mlir</code>) with custom vendor lowering hooks.</p>
+            <span class="feature-meta">occ_pipeline_run()</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">&#10148;</div>
+            <h3><code>p_next</code> Extension Chaining</h3>
+            <p>Ship FP8/FP4 scaling, async DMA, and collective hints through cycle-guarded <code>occ_ext_header_t</code> chains with explicit <code>required</code> vs. advisory semantics.</p>
+            <span class="feature-meta">occ_validate_ext_chain()</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">&#10003;</div>
+            <h3>Conformance &amp; Litmus Suite</h3>
+            <p>Verify lifecycle, memory-ordering litmus rules, ABI error contracts, fallback selection, and DLPack zero-copy interop across any candidate provider.</p>
+            <span class="feature-meta">tests/conformance/</span>
+          </article>
+        </div>
+
+        <!-- Workloads & Use Cases Tabs -->
+        <div class="usecases">
+          <div class="usecase-tabs" role="tablist" aria-label="Real-World Workloads">
+            <button class="utab active" data-tab="ai" role="tab">AI &amp; LLMs</button>
+            <button class="utab" data-tab="hpc" role="tab">HPC &amp; Simulation</button>
+            <button class="utab" data-tab="silicon" role="tab">Custom Silicon</button>
+            <button class="utab" data-tab="dlpack" role="tab">Zero-Copy DLPack</button>
+          </div>
+          <div class="usecase-panel" id="usecasePanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Multi-Payload & p_next Dispatch Simulator -->
+    <section class="section section-alt" id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">INTERACTIVE PLAYGROUND</span>
+          <h2>Multi-Payload &amp; <code>p_next</code> Dispatch Simulator</h2>
+          <p>Toggle provider capabilities and application request flags to see how OCC resolves bundles, validates extensions, and returns exact status codes in real time.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-panel">
+            <h3>1. Provider Manifest Capabilities</h3>
+            <label class="sim-field">
+              <span>Provider ID</span>
+              <input type="text" id="simProviderId" value="x.accel.neptune" class="sim-input" />
+            </label>
+            <div class="sim-checks">
+              <span class="control-label">Accepted Payload Formats</span>
+              <label class="chk"><input type="checkbox" class="sim-fmt" value="x.accel.isa.v2" /> <code>x.accel.isa.v2</code> (Native ISA)</label>
+              <label class="chk"><input type="checkbox" class="sim-fmt" value="occ.pir.v1" checked /> <code>occ.pir.v1</code> (Portable Bytecode)</label>
+              <label class="chk"><input type="checkbox" class="sim-fmt" value="occ.ir.v1" checked /> <code>occ.ir.v1</code> (Canonical Text IR)</label>
+            </div>
+            <div class="sim-checks">
+              <span class="control-label">Supported Extensions</span>
+              <label class="chk"><input type="checkbox" class="sim-ext" value="occ.ext.fp8_fp4" checked /> <code>occ.ext.fp8_fp4</code> (RFC-0001)</label>
+              <label class="chk"><input type="checkbox" class="sim-ext" value="occ.ext.async_dma" /> <code>occ.ext.async_dma</code> (RFC-0002)</label>
+              <label class="chk"><input type="checkbox" class="sim-ext" value="occ.ext.collectives" /> <code>occ.ext.collectives</code> (RFC-0003)</label>
+            </div>
+
+            <h3 class="sim-subtitle">2. Application Request</h3>
+            <div class="sim-req-row">
+              <label class="sim-field">
+                <span>Chained <code>p_next</code> Extension</span>
+                <select id="simReqExt" class="sim-select">
+                  <option value="none">None (p_next = NULL)</option>
+                  <option value="occ.ext.fp8_fp4">occ.ext.fp8_fp4 (0x00010003)</option>
+                  <option value="occ.ext.async_dma">occ.ext.async_dma (0x00010004)</option>
+                  <option value="occ.ext.collectives">occ.ext.collectives (0x00010005)</option>
+                  <option value="x.unknown.quantum_hint">x.unknown.quantum_hint (0x70009999)</option>
+                </select>
+              </label>
+              <label class="chk sim-req-chk">
+                <input type="checkbox" id="simExtRequired" />
+                <span><code>header.required = 1</code> (fail if unsupported)</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary" id="simRunBtn">Run Dispatch Simulation</button>
+          </div>
+
+          <div class="sim-output">
+            <div class="sim-result-banner" id="simBanner">
+              <span class="status-pill ok" id="simStatus">OCC_SUCCESS</span>
+              <span id="simSummary">Selected bundle[1] &rarr; occ.pir.v1</span>
+            </div>
+
+            <div class="sim-subcard">
+              <div class="code-header"><span class="code-title">Loader Dispatch Trace</span></div>
+              <pre class="sim-log" id="simLog"></pre>
+            </div>
+
+            <div class="sim-subcard">
+              <div class="code-header">
+                <span class="code-title">Generated Provider Manifest (JSON Schema 1.0.0)</span>
+                <button class="copy-btn" data-copy-target="simManifest">Copy JSON</button>
+              </div>
+              <pre class="sim-manifest"><code id="simManifest"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specs, RFCs & Roadmap -->
+    <section class="section" id="docs">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">SPECIFICATIONS, RFCs &amp; ROADMAP</span>
+          <h2>Open Standards, Transparent Governance</h2>
+          <p>Every interface, policy, and extension proposal lives directly in the repository under Apache-2.0 and reciprocal royalty-free IP terms.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="phase-card">
+            <span class="phase-tag done">Phase 0–1 &bull; Shipped</span>
+            <h3>Spec, Manifests &amp; Reference</h3>
+            <p>Frozen <code>occ.h</code> v1.0, <code>occ_plugin.h</code>, JSON manifest schema, <code>ref_cpu</code>, C++/Python bindings, and core litmus tests.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-tag done">Phase 2 &bull; Shipped</span>
+            <h3>Portable IR &amp; Pass Pipeline</h3>
+            <p><code>portable_ir</code> VM backend, <code>occ.pir.v1</code> bytecode, <code>p_next</code> validation, <code>ir.fuse_fma</code>, and MLIR emission.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-tag done">Phase 3 &bull; Shipped</span>
+            <h3>Plug-In SDK &amp; Bindings</h3>
+            <p><code>plugin_template</code> starter kit, <code>acquire_table</code> registry, DLPack zero-copy interop, and Rust/Go wrappers.</p>
+          </div>
+          <div class="phase-card">
+            <span class="phase-tag next">Phase 4 &bull; Ongoing</span>
+            <h3>RFC Graduation &amp; Profiling</h3>
+            <p>Third-party conformance badges, multi-payload caching, and vendor-neutral trace/sanitizer schemas.</p>
+          </div>
+        </div>
+
+        <div class="docs-columns">
+          <div class="docs-col">
+            <h3>Normative Specs</h3>
+            <ul>
+              <li><a href="../docs/spec/01-memory-and-execution.md">01 — Memory &amp; Execution Model</a></li>
+              <li><a href="../docs/spec/02-abi-and-handles.md">02 — C ABI, Versioning &amp; Handles</a></li>
+              <li><a href="../docs/spec/03-plugin-discovery.md">03 — Manifest-Driven Discovery</a></li>
+              <li><a href="../docs/spec/04-ir-and-payloads.md">04 — Canonical IR &amp; Payload Envelopes</a></li>
+              <li><a href="../docs/spec/05-porting-and-lowering.md">05 — Porting &amp; Lowering Pipeline</a></li>
+            </ul>
+          </div>
+          <div class="docs-col">
+            <h3>Guides &amp; Governance</h3>
+            <ul>
+              <li><a href="../docs/guides/porting-kernels.md">Porting Kernels to OCC</a></li>
+              <li><a href="../docs/guides/conformance-suite.md">Running the Conformance Suite</a></li>
+              <li><a href="../charter/governance.md">Governance Charter &amp; IP Policy</a></li>
+              <li><a href="../charter/extension-policy.md">Extension Naming &amp; Stability Tiers</a></li>
+              <li><a href="../charter/conformance-policy.md">Conformance &amp; Trademark Policy</a></li>
+            </ul>
+          </div>
+          <div class="docs-col">
+            <h3>Extension RFCs</h3>
+            <ul>
+              <li><a href="../docs/rfcs/0001-fp8-fp4-scaling.md">RFC-0001 — Block-Scaled FP8 / FP4</a></li>
+              <li><a href="../docs/rfcs/0002-async-dma-and-tma.md">RFC-0002 — Async Tensor/Tile DMA</a></li>
+              <li><a href="../docs/rfcs/0003-collective-fabrics.md">RFC-0003 — Collective Fabrics</a></li>
+              <li><a href="../README.md">Comprehensive README.md</a></li>
+              <li><a href="../LICENSE">Apache License 2.0</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>OpenCompute Core (OCC)</strong>
+        <span>Vendor-Neutral &bull; Royalty-Free &bull; Open Standard v1.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="../README.md">README</a>
+        <a href="../charter/governance.md">Governance</a>
+        <a href="../schemas/provider-manifest.schema.json">Manifest Schema</a>
+        <a href="../LICENSE">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
