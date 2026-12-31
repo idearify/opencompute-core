@@ -44,6 +44,63 @@ flowchart TD
 
 ---
 
+## Same Workload, Two Backends (Zero Code Changes)
+
+Run the exact same kernel across every manifest-discovered backend without changing application code:
+
+```python
+import numpy as np
+from opencompute import run_across_all_backends
+
+a = np.linspace(0.0, 10.0, 65536, dtype=np.float32)
+b = np.linspace(1.0, 5.0, 65536, dtype=np.float32)
+c = np.linspace(-2.0, 3.0, 65536, dtype=np.float32)
+
+for r in run_across_all_backends("fma", a, b, c):
+    print(f"{r.provider_id:<18} {r.elapsed_ms:6.3f} ms  max_diff={r.max_abs_diff:.2e}")
+```
+
+### Run the Built-In Parity Demo
+
+**Windows (PowerShell):**
+
+```powershell
+$env:OCC_LIB_PATH = "$PWD\build\bin\Release\occ.dll"
+$env:OCC_MANIFEST_DIRS = "$PWD\build\bin\Release\manifests"
+$env:PYTHONPATH = "$PWD\bindings\python"
+python examples/benchmarks/multi_backend_bench.py
+```
+
+**Linux / macOS:**
+
+```bash
+OCC_LIB_PATH="$PWD/build/bin/libocc.so" \
+OCC_MANIFEST_DIRS="$PWD/build/bin/manifests" \
+PYTHONPATH="$PWD/bindings/python" \
+python3 examples/benchmarks/multi_backend_bench.py
+```
+
+**Sample Output** *(both bundled v1 providers are `[CPU/IR]` reference/VM backends)*:
+
+```text
+Operation: fma
+      Size  Provider ID          Tag                           ms    Max Diff  Note
+  --------------------------------------------------------------------------
+      1024  occ.ref_cpu          occ-ref-cpu/1.0            0.194    0.00e+00  OK (ref) [CPU/IR]
+      1024  occ.portable_ir      occ-portable-ir/1.0        0.112    0.00e+00  OK (parity) [CPU/IR]
+     16384  occ.ref_cpu          occ-ref-cpu/1.0            0.935    0.00e+00  OK (ref) [CPU/IR]
+     16384  occ.portable_ir      occ-portable-ir/1.0        0.771    0.00e+00  OK (parity) [CPU/IR]
+     65536  occ.ref_cpu          occ-ref-cpu/1.0            1.751    0.00e+00  OK (ref) [CPU/IR]
+     65536  occ.portable_ir      occ-portable-ir/1.0        1.814    0.00e+00  OK (parity) [CPU/IR]
+
+Summary: ALL BACKENDS MATCH WITHIN 1e-5
+```
+
+- For the C multi-payload bundle fallback proof (`x.unknown.vendor_bin` → `occ.pir.v1` → `occ.ir.v1`), see [`tests/conformance/portability/test_payload_fallback.c`](tests/conformance/portability/test_payload_fallback.c).
+- Point `OCC_MANIFEST_DIRS` at any external plug-in manifest directory (e.g., third-party GPU, TPU, or NPU providers) and the exact same code discovers and runs on the new backends automatically.
+
+---
+
 ## Repository Layout
 
 ```text
